@@ -1,6 +1,15 @@
 import pandas as pd 
 import numpy as np
+from scipy.stats import norm
 import matplotlib.pyplot as plt
+from matplotlib import rc
+
+rc('text', usetex=True)
+rc('font', **{'family': 'serif', 'serif': ['Computer Modern'], 'size': 28})
+rc('lines', linewidth=3)
+rougeCEA = "#b81420"
+orangeEDF = "#fe5716"
+bleuEDF = "#10367a"
 
 data = pd.read_csv("data.csv").values[:, 1:]
 
@@ -18,7 +27,12 @@ sig_eps = 0.02 * f
 
 R = (Delta_P - m_hat * f) / np.sqrt((sig_hat * f) ** 2 + sig_eps ** 2)
 
-plt.hist(R, alpha=.5, label="Résidus standardisés")
-plt.hist(white_noise, alpha=.5, label="Gaussienne N(0,1)")
+x = np.linspace(norm.ppf(0.001), norm.ppf(0.999), 1000)
+
+plt.figure(figsize=(14, 8))
+plt.hist(R, label=r"$r'_i$", density=True, color=orangeEDF)
+plt.plot(x, norm.pdf(x), label=r"$\mathcal{N}(0, 1)$", color=bleuEDF)
 plt.legend()
-plt.show()
+plt.tight_layout()
+#plt.show()
+plt.savefig(f"figures/std_res.pdf", format="pdf", dpi=300, bbox_inches='tight')

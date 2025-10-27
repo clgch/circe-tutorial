@@ -1,3 +1,5 @@
+# WARNING: Uranie software must be sourced before executing this script. 
+
 import ROOT
 from URANIE import DataServer, UncertModeler
 import pandas as pd 
